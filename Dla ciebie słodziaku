@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Dla Ciebie 💖</title>
+
+
+
+<style>
+
+body {
+
+margin: 0;
+
+overflow: hidden;
+
+font-family: Arial, sans-serif;
+
+background: linear-gradient(135deg, #ffd6e0, #ffeef2);
+
+text-align: center;
+
+}
+
+
+
+#gameText {
+
+position: fixed;
+
+top: 20px;
+
+width: 100%;
+
+font-size: 28px;
+
+color: #ff4d6d;
+
+font-weight: bold;
+
+}
+
+
+
+.word {
+
+opacity: 0.3;
+
+transition: 0.3s;
+
+}
+
+
+
+.active {
+
+opacity: 1;
+
+}
+
+
+
+.heart {
+
+position: absolute;
+
+font-size: 30px;
+
+cursor: pointer;
+
+animation: float 4s linear forwards;
+
+}
+
+
+
+@keyframes float {
+
+from { transform: translateY(100vh); }
+
+to { transform: translateY(-10vh); }
+
+}
+
+
+
+#final {
+
+position: fixed;
+
+top: 35%;
+
+width: 100%;
+
+display: none;
+
+animation: fadeIn 2s ease forwards;
+
+}
+
+
+
+#final img {
+
+width: 200px;
+
+border-radius: 20px;
+
+margin-top: 20px;
+
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+}
+
+
+
+#finalText {
+
+font-size: 26px;
+
+color: #ff4d6d;
+
+margin-bottom: 10px;
+
+}
+
+
+
+@keyframes fadeIn {
+
+from {opacity: 0;}
+
+to {opacity: 1;}
+
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+
+<div id="gameText"></div>
+
+
+
+<div id="final">
+
+<div id="finalText">💖 Dla mnie jesteś naprawdę wyjątkowa 💖</div>
+
+<img src="moje.jpg" alt="zdjęcie">
+
+</div>
+
+
+
+<!-- dźwięk -->
+
+<audio id="clickSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c5c9f9a6c.mp3?filename=click-124467.mp3"></audio>
+
+
+
+<script>
+
+const words = ["Czy", "wiesz", "że", "bardzo", "mi", "się", "podobasz,", "jesteś", "śliczna", "i", "Cię", "uwielbiam 💕"];
+
+let index = 0;
+
+
+
+const gameText = document.getElementById("gameText");
+
+const final = document.getElementById("final");
+
+const sound = document.getElementById("clickSound");
+
+
+
+function updateText() {
+
+gameText.innerHTML = words.map((w, i) =>
+
+`<span class="word ${i < index ? 'active' : ''}">${w}</span>`
+
+).join(" ");
+
+}
+
+
+
+function spawnHeart() {
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = "💖";
+
+
+
+heart.style.left = Math.random() * window.innerWidth + "px";
+
+
+
+heart.onclick = () => {
+
+heart.remove();
+
+
+
+// dźwięk
+
+sound.currentTime = 0;
+
+sound.play();
+
+
+
+if (index < words.length) {
+
+index++;
+
+updateText();
+
+}
+
+
+
+if (index === words.length) {
+
+endGame();
+
+}
+
+};
+
+
+
+document.body.appendChild(heart);
+
+
+
+setTimeout(() => heart.remove(), 4000);
+
+}
+
+
+
+function endGame() {
+
+gameText.style.display = "none";
+
+final.style.display = "block";
+
+
+
+// animacja serduszek
+
+setInterval(() => {
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = "💖";
+
+heart.style.left = Math.random() * window.innerWidth + "px";
+
+document.body.appendChild(heart);
+
+
+
+setTimeout(() => heart.remove(), 4000);
+
+}, 300);
+
+}
+
+
+
+updateText();
+
+setInterval(spawnHeart, 800);
+
+</script>
+
+
+
+</body>
+
+</html>
